@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.2.2/schema/config.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.2.3/schema/config.schema.json
 owner: TohaUA
 kind: user
 state:
