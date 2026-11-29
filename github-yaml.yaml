@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.2.1/schema/config.schema.json
+owner: TohaUA
+kind: user
+state:
+  mode: git
+repos:
+  visibility: public
+env_file: op.env
