@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.2.6/schema/config.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.3.0-rc.1/schema/config.schema.json
 owner: TohaUA
 kind: user
 state:
@@ -6,3 +6,6 @@ state:
 repos:
   visibility: public
 env_file: op.env
+ci:
+  runner: ubuntu-latest
+  watch: []
