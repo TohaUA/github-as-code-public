@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.3.0/schema/repo.schema.json
+description: A Go module datastore and proxy
+homepage: https://docs.gomods.io
+visibility: public
+archived: false
+is_template: false
+allow_forking: true
+template: null
+fork:
+  owner: gomods
+  repo: athens
+  sync: "off"
+topics: []
+default_branch: main
+features:
+  issues: false
+  wiki: false
+  projects: false
+  discussions: false
+  downloads: false
+merge:
+  merge_commit: false
+  squash: true
+  rebase: false
+  auto_merge: false
+  delete_branch_on_merge: false
+  update_branch: false
+  squash_title: PR_TITLE
+  squash_message: BLANK
+  merge_title: MERGE_MESSAGE
+  merge_message: PR_TITLE
+  web_commit_signoff_required: false
+security:
+  vulnerability_alerts: true
+  dependabot_security_updates: true
+  secret_scanning: enabled
+  secret_scanning_push_protection: enabled
+actions:
+  enabled: true
+  allowed: all
+  default_token: write
+  can_approve_prs: true
+  selected: null
+pages: null
+rulesets: {}
+branch_protections: {}
+access:
+  collaborators: {}
+  teams: {}
+deploy_keys: {}
+variables: {}
+environments:
+  copilot:
+    wait_timer: 0
+    branch_policy: none
+environment_branch_patterns: {}
+labels:
+  bug:
+    color: d73a4a
+    description: Something isn't working
+  dependencies:
+    color: 0366d6
+    description: Pull requests that update a dependency file
+  docker:
+    color: 21ceff
+    description: Pull requests that update docker code
+  documentation:
+    color: 0075ca
+    description: Improvements or additions to documentation
+  duplicate:
+    color: cfd3d7
+    description: This issue or pull request already exists
+  enhancement:
+    color: a2eeef
+    description: New feature or request
+  github_actions:
+    color: "000000"
+    description: Pull requests that update GitHub Actions code
+  go:
+    color: 16e2e2
+    description: Pull requests that update go code
+  good first issue:
+    color: 7057ff
+    description: Good for newcomers
+  help wanted:
+    color: "008672"
+    description: Extra attention is needed
+  invalid:
+    color: e4e669
+    description: This doesn't seem right
+  question:
+    color: d876e3
+    description: Further information is requested
+  wontfix:
+    color: ffffff
+    description: This will not be worked on
+community:
+  fork_pr_approval: first_time_contributors
+  private_vulnerability_reporting: false
+  pull_request_creation: all
+  code_scanning_default_setup: configured
+runner_group: null
