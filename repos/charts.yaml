@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.3.0/schema/repo.schema.json
+description: '⚠️ Deprecated : Helm charts for applications you run at home'
+homepage: https://docs.k8s-at-home.com
+visibility: public
+archived: false
+is_template: false
+allow_forking: true
+template: null
+fork:
+  owner: k8s-at-home
+  repo: charts
+  sync: "off"
+topics: []
+default_branch: master
+features:
+  issues: false
+  wiki: false
+  projects: true
+  discussions: false
+  downloads: false
+merge:
+  merge_commit: true
+  squash: true
+  rebase: true
+  auto_merge: false
+  delete_branch_on_merge: false
+  update_branch: false
+  squash_title: COMMIT_OR_PR_TITLE
+  squash_message: COMMIT_MESSAGES
+  merge_title: MERGE_MESSAGE
+  merge_message: PR_TITLE
+  web_commit_signoff_required: false
+security:
+  vulnerability_alerts: false
+  dependabot_security_updates: false
+  secret_scanning: disabled
+  secret_scanning_push_protection: disabled
+actions:
+  enabled: true
+  allowed: all
+  default_token: write
+  can_approve_prs: true
+  selected: null
+pages: null
+rulesets: {}
+branch_protections: {}
+access:
+  collaborators: {}
+  teams: {}
+deploy_keys: {}
+variables: {}
+environments: {}
+environment_branch_patterns: {}
+labels:
+  bug:
+    color: d73a4a
+    description: Something isn't working
+  documentation:
+    color: 0075ca
+    description: Improvements or additions to documentation
+  duplicate:
+    color: cfd3d7
+    description: This issue or pull request already exists
+  enhancement:
+    color: a2eeef
+    description: New feature or request
+  good first issue:
+    color: 7057ff
+    description: Good for newcomers
+  help wanted:
+    color: "008672"
+    description: Extra attention is needed
+  invalid:
+    color: e4e669
+    description: This doesn't seem right
+  question:
+    color: d876e3
+    description: Further information is requested
+  wontfix:
+    color: ffffff
+    description: This will not be worked on
+community:
+  fork_pr_approval: first_time_contributors
+  private_vulnerability_reporting: false
+  pull_request_creation: all
+  code_scanning_default_setup: not-configured
+runner_group: null
