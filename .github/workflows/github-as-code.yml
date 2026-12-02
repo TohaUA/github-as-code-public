@@ -1,4 +1,4 @@
-# Managed by github-yaml v0.4.1 (render sha256:b16558a6f2a79a39630d115dad1960cb6f82ec07455be0ed8ab68277ba6841e3). Do not edit:
+# Managed by github-yaml v0.4.2-rc.1 (render sha256:b4cdedf2c413d9d80636d7ec4182d9ea60f221470751e3c358f71c202b3fe8b6). Do not edit:
 # change github-yaml.yaml `ci:` and run `go tool github-yaml upgrade`.
 #
 # Plan on pull requests, apply on main, check drift daily (github-yaml;
@@ -42,7 +42,7 @@ jobs:
   run:
     permissions:
       contents: read
-    uses: TohaUA/github-yaml/.github/workflows/ghyaml-plan-apply.yml@86566d977b595597acd4295b3a29660af09b4f70 # v0.4.1
+    uses: TohaUA/github-yaml/.github/workflows/ghyaml-plan-apply.yml@710cf9fa35dae98a6ff82f6576b98984f6633620 # v0.4.2-rc.1
     with:
       runner: ubuntu-latest
       scope: public
