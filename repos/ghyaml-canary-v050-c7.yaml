@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.5.0-rc.5/schema/repo.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.5.0/schema/repo.schema.json
 visibility: public
 description: Throwaway for the github-yaml v0.5.0 canary (C6); archived and forgotten afterwards.
 archived: true
