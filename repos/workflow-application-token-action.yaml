@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.5.0-rc.5/schema/repo.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.5.0/schema/repo.schema.json
 description: GitHub Action that will get a scoped short lived token for Actions workflows using a GitHub Application.
 homepage: null
 visibility: public
