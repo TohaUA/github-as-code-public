@@ -1,4 +1,4 @@
-# Managed by github-yaml v0.5.0-rc.3 (render sha256:efeec653336b6d2aee0d7c561c53ed17f830c47d1c1e7dd2d831c7db51476370). Do not edit:
+# Managed by github-yaml v0.5.0-rc.4 (render sha256:f42e633a6b54584243ec1ae5b61b6f1fed47dc201f25fcd600b0b7beee5eae25). Do not edit:
 # change github-yaml.yaml `ci:` and run `go tool github-yaml upgrade`.
 #
 # Rotate the state key (github-yaml; README "Rotate the state key"). The
@@ -34,7 +34,7 @@ jobs:
   rotate:
     permissions:
       contents: read
-    uses: TohaUA/github-yaml/.github/workflows/ghyaml-rotate.yml@ecdae3d9a021c87892224aab59a19fb47549db12 # v0.5.0-rc.3
+    uses: TohaUA/github-yaml/.github/workflows/ghyaml-rotate.yml@a3203c3c5c107bcc151f850db1a8a58cea84e072 # v0.5.0-rc.4
     with:
       runner: ubuntu-latest
       scope: public
