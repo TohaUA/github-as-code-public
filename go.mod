@@ -7,6 +7,6 @@ tool github.com/TohaUA/github-yaml/cmd/github-yaml
 require (
 	github.com/TohaUA/github-yaml v0.5.1 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
