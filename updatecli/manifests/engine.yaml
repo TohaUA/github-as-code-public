@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://www.updatecli.io/schema/latest/config.json
+name: "chore(deps): upgrade github-yaml engine"
+
+scms:
+  default:
+    kind: github
+    spec:
+      user: "{{ .github.user }}"
+      email: "{{ .github.email }}"
+      owner: "{{ .github.owner }}"
+      repository: "{{ .github.repository }}"
+      token: "{{ requiredEnv .github.token }}"
+      username: "{{ .github.username }}"
+      branch: "{{ .github.branch }}"
+
+actions:
+  default:
+    kind: github/pullrequest
+    scmid: default
+    spec:
+      automerge: false
+      labels:
+        - dependencies
+        - updatecli
+
+sources:
+  engine:
+    name: Find latest stable github-yaml release
+    kind: githubrelease
+    spec:
+      owner: TohaUA
+      repository: github-yaml
+      token: "{{ requiredEnv .github.token }}"
+      typefilter:
+        draft: false
+        prerelease: false
+        release: true
+      versionfilter:
+        kind: semver
+        pattern: "*"
+
+targets:
+  engine_upgrade:
+    name: Upgrade engine pin, schema headers and managed files atomically
+    kind: shell
+    sourceid: engine
+    spec:
+      command: bash scripts/update-engine.sh
+      environments:
+        - name: PATH
+        - name: HOME
+      changedif:
+        kind: console/output
+    scmid: default
