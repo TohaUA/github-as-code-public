@@ -7,5 +7,6 @@ repos:
   visibility: public
 env_file: op.env
 ci:
+  engine_updates: updatecli
   runner: ubuntu-latest
   watch: []
