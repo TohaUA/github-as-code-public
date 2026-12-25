@@ -1,8 +1,0 @@
-github:
-  user: "updatecli-bot"
-  email: "updatecli-bot@users.noreply.github.com"
-  owner: "TohaUA"
-  repository: "github-as-code-public"
-  token: "UPDATECLI_TOKEN"
-  username: "x-access-token"
-  branch: "main"
