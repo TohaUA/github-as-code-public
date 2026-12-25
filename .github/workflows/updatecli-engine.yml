@@ -1,0 +1,53 @@
+name: Update github-yaml engine
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 6 * * 1"
+
+concurrency:
+  group: updatecli-github-yaml
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  updatecli:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Install Task
+        run: |
+          go install github.com/go-task/task/v3/cmd/task@v3.55.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Test the upgrade target
+        run: bash scripts/test-update-engine.sh
+
+      - name: Install Updatecli
+        uses: updatecli/updatecli-action@46914499113c0dc093e64a1b77dd6b6b6141dedc # v3.14.0
+        with:
+          version: v0.114.0
+
+      - name: Preview engine update
+        run: updatecli diff --config updatecli/manifests/ --values updatecli/values.yaml
+        env:
+          UPDATECLI_TOKEN: ${{ secrets.UPDATECLI_TOKEN }}
+
+      - name: Create upgrade pull request
+        run: updatecli apply --config updatecli/manifests/ --values updatecli/values.yaml
+        env:
+          UPDATECLI_TOKEN: ${{ secrets.UPDATECLI_TOKEN }}
