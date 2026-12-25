@@ -1,44 +1,34 @@
 # Engine updates
 
-The config repository must use the same engine version in its Go tool pin,
-schema headers and generated reusable workflow callers. Dependabot's Go
-module update alone cannot do this.
+The config repository opts into centralized Updatecli engine upgrades with
+`ci.engine_updates: updatecli`. The engine owns the reusable workflow,
+Updatecli manifest, upgrade target and generated thin caller. Do not maintain
+copies of those components here.
 
-## Activation (required before merging)
+## Activation (required before merging this draft)
 
-This PR depends on https://github.com/TohaUA/github-yaml/pull/66 and requires a **published github-yaml release** that supports
-`ci.engine_updates: updatecli`, rendering an engine-only Dependabot ignore.
-Do not merge until all of the following are complete:
+1. Wait for a **stable github-yaml release** containing
+   [engine PR #66](https://github.com/TohaUA/github-yaml/pull/66). The currently
+   pinned v0.5.1 engine does not recognize this opt-in.
+2. On this PR branch, run `task upgrade -- vX.Y.Z` with that published
+   release. Review and commit **all** resulting changes, including the Go pin,
+   schema headers, migrations, generated pinned Updatecli caller, and
+   generated `.github/dependabot.yml`. The latter must exclude only the
+   github-yaml engine dependency, retaining ordinary Go dependency updates.
+   Do not hand-edit generated files or their render hashes. Repeating the
+   upgrade must be idempotent.
+3. Owner: supply a dedicated repo-only `UPDATECLI_TOKEN` Actions secret
+   with Contents, Pull requests and Workflows write permissions. Use a
+   narrowly scoped bot credential; do not reuse any state or apply
+   credential. Updating generated workflow callers needs Workflows write
+   permissions, and using the default workflow token can prevent subsequent
+   PR CI events. No token creation or permissions change is part of this PR.
+4. Review the existing PR validation and plan CI with no unexpected drift.
+   Enable scheduled updates only after the activated PR is reviewed and
+   merged. Check the first Updatecli PR contains all generated upgrade
+   changes; Updatecli must not merge or deploy independently.
 
-1. On this PR branch, run `task upgrade -- vX.Y.Z` with the first stable
-   release containing the opt-in. Commit all generated changes, including
-   new files. Never manually alter the managed Dependabot render hash.
-2. Verify that the generated `.github/dependabot.yml` ignores only
-   `github.com/TohaUA/github-yaml`, that other Go dependencies remain
-   enabled, and that rerunning the upgrade is idempotent. Review schema,
-   caller and migration diffs.
-3. Owner: configure a dedicated repository-scoped `UPDATECLI_TOKEN`
-   secret (Contents, Pull requests and Workflows write permissions).
-   A dedicated GitHub App installation token scoped to the repository is
-   preferred if minted at runtime; adapt the token step in this workflow
-   accordingly. A fine-grained PAT scoped only to this repo is a fallback.
-   Do not reuse state/apply credentials. Generated caller updates require
-   write access to workflow files, and a default GITHUB_TOKEN may suppress
-   downstream PR events or require manual approval. No credential or
-   permission change is part of this PR.
-4. Verify the existing PR validation/plan CI for the upgraded configuration.
-   Enable the workflow only via merge of this prepared PR. Dry-run on main
-   should either preview a higher stable version or return no change.
-   Review the first actual Updatecli PR for all generated files and plan
-   CI; never run apply manually as part of the updater.
-
-## Automated flow
-
-A weekly run (or dispatch on main) fetches stable GitHub releases and lets
-Updatecli open a dedicated PR for `task upgrade -- vX.Y.Z`. The target
-rejects malformed versions, prereleases, downgrades, dirty checkouts and
-missing activation. Dry-run only reports a version change; apply mode
-runs the local upgrade/validation on Updatecli's PR branch, not on main,
-and captures tracked and newly generated files. No infrastructure plan,
-state access or deployment is part of the updater itself; the existing
-PR CI handles plan review. Updatecli automerge is disabled.
+The centralized updater is expected to detect stable published versions,
+reject downgrades, run the offline `task upgrade` sequence on a dedicated
+PR branch, and open a pull request. The existing plan/approval workflow
+continues to govern infrastructure changes.
