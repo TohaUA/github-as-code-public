@@ -1,4 +1,4 @@
-# Managed by github-yaml v0.8.0 (render sha256:38f8101a8ae4e3f0e8ab0d486d63fd9389abae2837538335adad7ef1e2899bb9). Do not edit:
+# Managed by github-yaml v0.9.0 (render sha256:1db54231486f98af0ee4b65ecbafe511852163d0e31b8b5d96d5736aa4f317d7). Do not edit:
 # change github-yaml.yaml `ci:` and run `go tool github-yaml upgrade`.
 #
 # Adopt existing repositories in CI (github-yaml; README "CI"): export each
@@ -34,7 +34,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: TohaUA/github-yaml/.github/workflows/ghyaml-adopt.yml@e7941f1d533fb22dc4d61c85e0e5baad83c95d06 # v0.8.0
+    uses: TohaUA/github-yaml/.github/workflows/ghyaml-adopt.yml@645f206d14cb594809141da664371da4a47fef04 # v0.9.0
     with:
       runner: ubuntu-latest
       scope: public

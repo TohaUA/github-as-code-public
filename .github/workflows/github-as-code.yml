@@ -1,4 +1,4 @@
-# Managed by github-yaml v0.8.0 (render sha256:e144a5a0c112ce18ec967d2f722a286830aef3d063c8b65930c43f3325e072c2). Do not edit:
+# Managed by github-yaml v0.9.0 (render sha256:53c260f661f2b78ba390b34afa6fe42873dd2a0994e13fbbe77aa5e2e4bd56f5). Do not edit:
 # change github-yaml.yaml `ci:` and run `go tool github-yaml upgrade`.
 #
 # Plan on pull requests, apply on main, check drift daily (github-yaml;
@@ -11,6 +11,12 @@
 #                       environments only
 #   GHYAML_STATE_KEY    the state key, <key-id>:<passphrase>
 #   GHYAML_STATE_REPO   owner/name of the private state repository
+# ci.dependabot_apps: two more Apps read and propose the Dependabot files:
+#   GHYAML_DEPENDABOT_READ_APP_CLIENT_ID, GHYAML_DEPENDABOT_READ_APP_KEY
+#                       Dependabot read App (repository secrets)
+#   GHYAML_DEPENDABOT_WRITE_APP_CLIENT_ID, GHYAML_DEPENDABOT_WRITE_APP_KEY
+#                       Dependabot write App, secrets of the apply
+#                       environments only
 # An unsafe plan in a private repository is applied only by a dispatch from
 # main with the digest the held run printed.
 name: github-as-code
@@ -42,13 +48,18 @@ jobs:
   run:
     permissions:
       contents: read
-    uses: TohaUA/github-yaml/.github/workflows/ghyaml-plan-apply.yml@e7941f1d533fb22dc4d61c85e0e5baad83c95d06 # v0.8.0
+    uses: TohaUA/github-yaml/.github/workflows/ghyaml-plan-apply.yml@645f206d14cb594809141da664371da4a47fef04 # v0.9.0
     with:
       runner: ubuntu-latest
       scope: public
       approve_digest: ${{ inputs.approve_digest || '' }}
+      dependabot_apps: true
     secrets:
       GHYAML_READ_TOKEN: ${{ secrets.GHYAML_READ_TOKEN }}
       GHYAML_STATE_KEY: ${{ secrets.GHYAML_STATE_KEY }}
       GHYAML_WRITE_TOKEN: ${{ secrets.GHYAML_WRITE_TOKEN }}
       GHYAML_STATE_REPO: ${{ secrets.GHYAML_STATE_REPO }}
+      GHYAML_DEPENDABOT_READ_APP_CLIENT_ID: ${{ secrets.GHYAML_DEPENDABOT_READ_APP_CLIENT_ID }}
+      GHYAML_DEPENDABOT_READ_APP_KEY: ${{ secrets.GHYAML_DEPENDABOT_READ_APP_KEY }}
+      GHYAML_DEPENDABOT_WRITE_APP_CLIENT_ID: ${{ secrets.GHYAML_DEPENDABOT_WRITE_APP_CLIENT_ID }}
+      GHYAML_DEPENDABOT_WRITE_APP_KEY: ${{ secrets.GHYAML_DEPENDABOT_WRITE_APP_KEY }}
