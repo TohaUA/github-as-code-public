@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.5.1/schema/repo.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.8.0/schema/repo.schema.json
 description: Terraform provider for managing PGSTY Silo object storage (buckets, objects, IAM, replication).
 homepage: https://registry.terraform.io/providers/tohaua/silo
 visibility: public
