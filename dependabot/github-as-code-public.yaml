@@ -10,3 +10,5 @@ ecosystems:
         interval: weekly
       allow:
         - dependency-type: all
+      ignore:
+        - dependency-name: github.com/TohaUA/github-yaml
