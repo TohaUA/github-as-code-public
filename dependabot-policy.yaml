@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.8.0/schema/dependabot-policy.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/TohaUA/github-yaml/v0.9.0/schema/dependabot-policy.schema.json
 # Shared Dependabot update blocks. A repository takes them by listing the
 # ecosystem under `dependabot.ecosystems` in repos/<repo>.yaml; an override
 # lives in dependabot/<repo>.yaml. No block names labels, so Dependabot keeps
