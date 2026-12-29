@@ -70,9 +70,13 @@ environments:
   apply-review:
     wait_timer: 0
     branch_policy: custom
+  engine-update:
+    wait_timer: 0
+    branch_policy: custom
 environment_branch_patterns:
   apply: [main]
   apply-review: [main]
+  engine-update: [main]
 labels:
   accessibility:
     color: f143ab
